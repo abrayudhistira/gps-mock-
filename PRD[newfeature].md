@@ -60,8 +60,8 @@ Dokumen ini merinci spesifikasi teknis dan fungsional untuk pembaruan sistem man
 * **Aktor Utama:** Pegawai.
 * **Deskripsi:** Pencatatan log kehadiran harian memanfaatkan komponen peta visual di dalam form `AttendanceResource`.
 * **Aturan Bisnis:**
-* **Koordinat Otomatis:** Saat form dibuka, peta harus mendeteksi posisi lintang (*latitude*) dan bujur (*longitude*) perangkat secara *real-time* via HTML5 Geolocation API.
-* **Marker Validasi:** Pengguna dapat menyesuaikan titik akhir dengan menggeser pin pada peta (*interactive marker drag*). Nilai koordinat pada database akan mengikuti posisi pin terakhir.
+* **Koordinat Terkunci (Locked Location):** Pengguna diwajibkan menekan tombol 'Get Lokasi' untuk mengambil koordinat GPS (*latitude* & *longitude*) secara otomatis via perangkat. Pengguna **tidak diizinkan** mengubah, menggeser pin, atau menyentuh peta secara manual (anti-spoofing).
+* **Validasi Tombol Absen:** Tombol aksi utama (*Clock-In* dan *Clock-Out*) akan berada dalam status *disabled* (tidak bisa diklik) hingga sistem berhasil mengunci koordinat lokasi aktual pegawai secara *real-time*.
 * **Logika Keterlambatan (Clock-In):** Diadopsi dari sistem lama; jam masuk $> 08:00$ WIB otomatis berstatus `late`, sedangkan $\le 08:00$ WIB berstatus `present`.
 * **Logika Batas Pulang (Clock-Out):** Sistem menolak pencatatan *Clock-Out* jika waktu pelaporan $< 17:00$ WIB.
 

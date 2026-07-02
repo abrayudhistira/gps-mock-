@@ -76,11 +76,11 @@ class AttendanceResource extends Resource
                                     // Method khusus package ditaruh setelahnya
                                     ->defaultLocation(latitude: -6.200000, longitude: 106.816666)
                                     ->showMarker(true)
-                                    ->draggable(true)
-                                    ->clickable(true)
+                                    ->draggable(false)
+                                    ->clickable(false)
                                     ->zoom(15)
-                                    ->liveLocation(true, true, 10000)
-                                    ->showMyLocationButton(true),
+                                    ->liveLocation(false, false, 10000)
+                                    ->showMyLocationButton(false),
 
                                 TextInput::make('latitude_in')
                                     ->label('Latitude In')
@@ -120,11 +120,11 @@ class AttendanceResource extends Resource
                                     // Method khusus package ditaruh setelahnya
                                     ->defaultLocation(latitude: -6.200000, longitude: 106.816666)
                                     ->showMarker(true)
-                                    ->draggable(true)
-                                    ->clickable(true)
+                                    ->draggable(false)
+                                    ->clickable(false)
                                     ->zoom(15)
-                                    ->liveLocation(true, true, 10000)
-                                    ->showMyLocationButton(true),
+                                    ->liveLocation(false, false, 10000)
+                                    ->showMyLocationButton(false),
 
                                 TextInput::make('latitude_out')
                                     ->label('Latitude Out')

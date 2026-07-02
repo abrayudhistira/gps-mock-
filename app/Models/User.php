@@ -8,8 +8,10 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Lab404\Impersonate\Models\Impersonate;
+use Filament\Models\Contracts\FilamentUser;
+use Filament\Panel;
 
-class User extends Authenticatable
+class User extends Authenticatable implements FilamentUser
 {
     use HasFactory, Notifiable, Impersonate;
 
@@ -53,5 +55,18 @@ class User extends Authenticatable
     public function canBeImpersonated(): bool
     {
         return $this->hasRole('pegawai');
+    }
+
+    public function canAccessPanel(Panel $panel): bool
+    {
+        if ($panel->getId() === 'admin') {
+            return $this->hasRole('admin');
+        }
+        
+        if ($panel->getId() === 'pegawai') {
+            return $this->hasRole('pegawai');
+        }
+
+        return false;
     }
 }

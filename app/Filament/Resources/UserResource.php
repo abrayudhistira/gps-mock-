@@ -44,6 +44,7 @@ class UserResource extends Resource
                     ->label('Password')
                     ->password()
                     ->dehydrated(fn ($state) => filled($state))
+                    ->dehydrateStateUsing(fn ($state) => \Illuminate\Support\Facades\Hash::make($state))
                     ->required(fn ($livewire): bool => $livewire instanceof Pages\CreateUser) // Perbaikan deteksi class livewire page
                     ->minLength(8),
             ]);
@@ -91,7 +92,7 @@ class UserResource extends Resource
                     ->url(fn (User $record): string => static::getUrl('edit', ['record' => $record])),
                 Impersonate::make()
                     ->guard('web')
-                    ->redirectTo('/admin')
+                    ->redirectTo('/pegawai')
                     ->backTo(fn (): string => static::getUrl('index'))
                     ->hidden(fn (User $record): bool => ! $record->hasRole('pegawai')),
             ])
